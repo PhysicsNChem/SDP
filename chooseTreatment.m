@@ -4,7 +4,7 @@ function selectedTreatment = chooseTreatment(pati) % MATLAB copies the object wh
 fig = uifigure('Name', "Patient Treatment", 'Position', [500 400 400 300], 'Resize', 'off');
 
 
-allTreatments = transpose(enumeration('treatments')); % had odd dimension errors
+allTreatments = transpose(enumeration('treatments'));
 
 correctAnswer = pati.getAdmissionReason().canonicalAnswer();
 

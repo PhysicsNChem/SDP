@@ -4,21 +4,21 @@ function [newPatient, pCondition] = loadPatient(daysElapsed) % I needed a reason
 % get time in seconds to use for the RNG
 
 
-    seedTime = ((daysElapsed + 1) * posixtime(datetime('now', 'TimeZone','UTC'))) + 2; % the + 1 ensures that the Unix time accessor works properly
+seedTime = mod(floor(posixtime(datetime('now', 'TimeZone', 'UTC'))), 2^32);
 
-    stream = RandStream('mt19937ar', 'Seed', seedTime); % Mersenne Twister yay
+stream = RandStream('mt19937ar', 'Seed', seedTime);
     
-   reasons = enumeration('AdmissionReason');
+   reasons = enumeration('AdmissionReason')
 
        %select a random reason
       index = randi(stream, numel(reasons));
       patientCondition = reasons(index); % AdmissionReason in the constructor
 
-      age = randi(stream, patientCondition.ageRange);
+      age = randi(stream, patientCondition.ageRange)
 
-      heartRate = randi(stream, patientCondition.heartRateRange);
+      heartRate = randi(stream, patientCondition.heartRateRange)
 
-      bpSys = randi(stream, patientCondition.bpSystolicRange);
+      bpSys = randi(stream, patientCondition.bpSystolicRange)
 
       bpDiast = randi(stream, patientCondition.bpDiastolicRange)
 
