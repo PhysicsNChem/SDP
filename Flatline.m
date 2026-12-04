@@ -190,6 +190,10 @@ while daysElapsed < 10 && ~gameOver
                 selectedTreatment = chooseTreatment(p);
             end
 
+            if isempty(selectedTreatment) % guard against empty selection
+                continue;
+            end
+
             if selectedTreatment == treatments.GIVE_UP
                 patientCondition = patientStatus.Dead;
                 gameOver = true;
